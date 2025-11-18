@@ -1,0 +1,2 @@
+"0","# Graficar la serie de rendimientos"
+"0","chart.TimeSeries(rend_amzn, main = ""Rendimientos Logarítmicos de AMZN"")"

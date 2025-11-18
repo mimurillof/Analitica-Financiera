@@ -1,0 +1,5 @@
+"0","# Pronóstico h=11"
+"0","forecast_arma <- forecast(modelo_arma, h = n_test)"
+"0",""
+"0","# Graficar pronóstico"
+"0","plot(forecast_arma)"

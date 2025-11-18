@@ -1,0 +1,8 @@
+"0","# Definir el punto de corte"
+"0","n_obs <- nrow(rend_amzn)"
+"0","n_test <- 11"
+"0","n_train <- n_obs - n_test"
+"0",""
+"0","# Crear series de entrenamiento y prueba"
+"0","train_data <- rend_amzn[1:n_train, ]"
+"0","test_data <- rend_amzn[(n_train + 1):n_obs, ]"

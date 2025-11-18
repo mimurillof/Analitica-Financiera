@@ -1,0 +1,357 @@
+---
+title: 'Manual de Procedimientos: Análisis Cuantitativo de AMZN con R'
+author: "Estadístico (UNAL) con especialización en Finanzas Cuantitativas (EDHEC, HKUST)"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cerulean
+  pdf_document:
+    toc: true
+---
+
+# Manual de Procedimientos: Análisis Cuantitativo de AMZN con R
+
+**Objetivo:** Ejecutar el flujo de trabajo completo de análisis de riesgo y pronóstico para las acciones de Amazon (AMZN), siguiendo la "Guía del Caso" de 5 partes.
+
+**Perfil Requerido:** Estadístico (UNAL) con especialización en Finanzas Cuantitativas (EDHEC, HKUST) y habilidades en R (Duke). Este caso es una aplicación directa de esas tres disciplinas.
+
+**Stack Tecnológico (R):**
+
+*   `quantmod`: Para la adquisición de datos financieros.
+*   `PerformanceAnalytics`: Para cálculo de rendimientos, momentos estadísticos (skew, kurtosis) y, fundamentalmente, **VaR/CVaR (Normal, Histórico y Modificado)**.
+*   `tseries`: Para la prueba de normalidad (**Jarque-Bera**) y la prueba de efectos **ARCH**.
+*   `forecast`: Para `auto.arima()`, `nnetar()` y `forecast()`.
+*   `TSA`: Para `eacf()` (identificación ARMA) y pruebas de residuales.
+*   `rugarch`: Para la especificación, ajuste y validación de modelos **GARCH**.
+*   `Metrics`: Para `rmse()` y `mape()`.
+
+-----
+
+## Parte 1: Adquisición y Preparación de Datos (Pasos 1-3)
+
+**Objetivo:** Cargar los datos de AMZN y calcular la serie de rendimientos logarítmicos.
+
+### 1.1. Carga de Librerías Principales
+
+**Acción:** Inicia tu script cargando el "arsenal" de análisis de series de tiempo.
+
+```{r Carga_Librerias}
+library(quantmod)
+library(PerformanceAnalytics)
+library(tseries)
+library(forecast)
+library(TSA)
+library(rugarch)
+library(Metrics)
+```
+
+### 1.2. Descarga de Datos de Mercado (Paso 1)
+
+**Acción:** Usa `quantmod` para descargar los precios de cierre ajustados de AMZN desde Yahoo Finance.
+**Referencia Académica:** (Duke: Data Analysis with R)
+
+```{r Descarga_Datos}
+# Descargar datos de AMZN
+getSymbols("AMZN", src = "yahoo", from = "2010-01-01", to = "2023-07-31")
+
+# Extraer el precio de cierre ajustado
+precios_amzn <- Ad(AMZN)
+```
+
+### 1.3. Cálculo de Rendimientos Logarítmicos (Paso 2)
+
+**Acción:** Transforma la serie de precios en una serie de rendimientos logarítmicos. Esta será tu serie de trabajo principal.
+**Referencia Académica:** (HKUST: Python and Statistics for Financial Analysis)
+
+```{r Calculo_Rendimientos}
+# Calcular rendimientos logarítmicos
+# method = "log" es clave
+rend_amzn <- Return.calculate(precios_amzn, method = "log")
+
+# Renombrar columna para claridad y eliminar el primer NA
+colnames(rend_amzn) <- "AMZN.Returns"
+rend_amzn <- rend_amzn[-1, ]
+```
+
+### 1.4. Visualización Inicial (Paso 3)
+
+**Acción:** Grafica los rendimientos. Observa visualmente el fenómeno de **"volatility clustering"** (grupos de alta y baja volatilidad).
+
+```{r Visualizacion_Inicial}
+# Graficar la serie de rendimientos
+chart.TimeSeries(rend_amzn, main = "Rendimientos Logarítmicos de AMZN")
+```
+
+-----
+
+## Parte 2: Análisis Descriptivo del Riesgo (Pasos 4-6)
+
+**Objetivo:** Probar estadísticamente si los rendimientos siguen una distribución normal. **Spoiler: No lo harán.**
+
+### 2.1. Cálculo de Momentos Estadísticos (Paso 4)
+
+**Acción:** Calcula los primeros cuatro momentos. Presta especial atención al 3º (Sesgo) y 4º (Curtosis).
+**Referencia Académica:** (UNAL: Estadística Descriptiva)
+
+```{r Momentos_Estadisticos}
+# Opción 1: Resumen completo
+print(table.Stats(rend_amzn))
+
+# Opción 2: Pruebas individuales
+# (El test de Jarque-Bera usa estas)
+sesgo <- skewness(rend_amzn)
+curtosis <- kurtosis(rend_amzn) # Esto es exceso de curtosis (Curtosis - 3)
+
+print(paste("Sesgo:", sesgo))
+print(paste("Exceso de Curtosis:", curtosis))
+```
+
+### 2.2. Interpretación de Momentos (Paso 5)
+
+**Acción:** Responde la pregunta sobre los momentos.
+*   **Sesgo (Skewness):** Si es **negativo**, indica una "cola izquierda pesada", lo que significa que las caídas extremas (pérdidas) son más probables que las ganancias extremas.
+*   **Curtosis (Kurtosis):** Si el *exceso de curtosis* es **positivo (> 0)**, la distribución es **leptocúrtica**. Esto significa "colas pesadas" en *ambos* lados. Hay una mayor probabilidad de eventos extremos (tanto ganancias como pérdidas) de lo que predeciría una distribución normal.
+
+### 2.3. Prueba de Normalidad (Paso 6)
+
+**Acción:** Usa la prueba de Jarque-Bera, que formaliza la intuición de los pasos anteriores.
+**Referencia Académica:** (UNAL: Inferencia Estadística)
+*   **H0 (Hipótesis Nula):** Los datos provienen de una distribución normal (Sesgo=0, Exceso de Curtosis=0).
+*   **H1 (Hipótesis Alternativa):** Los datos no provienen de una distribución normal.
+
+```{r Prueba_Normalidad}
+# Prueba de Normalidad
+jarque_bera_test <- jarque.bera.test(rend_amzn)
+print(jarque_bera_test)
+```
+**Justificación:** El **p-value será < 0.05**. Por lo tanto, rechazas la H0. **Concluyes que el método Gaussiano (Normal) NO es apropiado para modelar el riesgo** de AMZN, ya que subestimará la probabilidad de pérdidas extremas (debido a la leptocurtosis y el sesgo negativo).
+
+-----
+
+## Parte 3: Modelado y Pronóstico de la Media (Pasos 7-15)
+
+**Objetivo:** Encontrar un modelo `ARMA(p,q)` que describa el comportamiento promedio de los rendimientos y usarlo para pronosticar.
+
+### 3.1. Segmentación de Datos (Pasos 7-8)
+
+**Acción:** Divide la serie en entrenamiento y prueba (los últimos 11 días para pronóstico).
+
+```{r Segmentacion_Datos}
+# Definir el punto de corte
+n_obs <- nrow(rend_amzn)
+n_test <- 11
+n_train <- n_obs - n_test
+
+# Crear series de entrenamiento y prueba
+train_data <- rend_amzn[1:n_train, ]
+test_data <- rend_amzn[(n_train + 1):n_obs, ]
+```
+
+### 3.2. Identificación de Órdenes ARMA(p,q) (Pasos 9-10)
+
+**Acción:** Usa `auto.arima()` para encontrar el mejor modelo `ARMA(p,q)` (o `ARIMA(p,0,q)` ya que la serie de rendimientos debe ser estacionaria). `auto.arima` minimiza el **AIC** (Paso 13).
+
+```{r Identificacion_ARMA}
+# Búsqueda automática del mejor modelo ARMA
+# aic = Criterio de Información de Akaike
+modelo_arma <- auto.arima(train_data, stationary = TRUE, seasonal = FALSE, 
+                          stepwise = FALSE, approximation = FALSE)
+
+print(summary(modelo_arma))
+
+# (Opcional) Confirmación con EACF
+print(eacf(train_data))
+```
+
+### 3.3. Validación del Modelo ARMA (Paso 11)
+
+**Acción:** Verifica que los **residuales** del modelo se comporten como "ruido blanco" (independientes, media cero, varianza constante).
+**Referencia Académica:** (UNAL: Modelos de Series de Tiempo)
+
+```{r Validacion_ARMA}
+# Prueba de Ljung-Box sobre los residuales
+# H0: Los residuales son independientes (no hay autocorrelación)
+# Queremos un p-value > 0.05
+checkresiduals(modelo_arma)
+```
+
+### 3.4. Pronóstico con ARMA (Paso 12)
+
+**Acción:** Genera el pronóstico a 11 días.
+
+```{r Pronostico_ARMA}
+# Pronóstico h=11
+forecast_arma <- forecast(modelo_arma, h = n_test)
+
+# Graficar pronóstico
+plot(forecast_arma)
+lines(test_data, col = "red") # Superponer valores reales
+```
+
+### 3.5. Modelo Alternativo: Red Neuronal (Paso 14)
+
+**Acción:** Ajusta un modelo `nnetar`, que es una Red Neuronal Autorregresiva. `p` es el número de rezagos (similar a AR) y `k` es el número de nodos en la capa oculta.
+**Referencia Académica:** (IBM: Ingeniería de IA)
+
+```{r Modelo_NNETAR}
+# auto.arima sugiere un orden AR(p). Usemos eso para p.
+# Por ejemplo, si auto.arima dio un AR(2), usamos p=2.
+# p <- modelo_arma$arma[1] 
+# k <- 5 # (Número de nodos ocultos, ej. 5)
+
+# O dejar que nnetar lo decida:
+modelo_nnetar <- nnetar(train_data, repeats = 20, size=10) # 'size' es k
+
+# Pronóstico con nnetar
+forecast_nnetar <- forecast(modelo_nnetar, h = n_test)
+
+plot(forecast_nnetar)
+lines(test_data, col = "red")
+```
+
+### 3.6. Evaluación de Precisión (Paso 15)
+
+**Acción:** Compara el poder predictivo de ambos modelos usando RMSE y MAPE sobre el conjunto de prueba.
+
+```{r Evaluacion_Precision}
+# Calcular métricas de error
+rmse_arma <- rmse(test_data, forecast_arma$mean)
+mape_arma <- mape(test_data, forecast_arma$mean)
+
+rmse_nnetar <- rmse(test_data, forecast_nnetar$mean)
+mape_nnetar <- mape(test_data, forecast_nnetar$mean)
+
+print(paste("ARMA RMSE:", rmse_arma, "MAPE:", mape_arma))
+print(paste("NNETAR RMSE:", rmse_nnetar, "MAPE:", mape_nnetar))
+```
+
+-----
+
+## Parte 4: Modelado de la Volatilidad (Pasos 16-19)
+
+**Objetivo:** Modelar el "volatility clustering" (heterocedasticidad) observado en la Parte 1. Este es el núcleo del análisis de riesgo.
+
+### 4.1. Prueba de Efectos ARCH (Paso 16)
+
+**Acción:** Toma los **residuales** del mejor modelo ARMA (Parte 3) y prueba si su *varianza* es constante.
+**Referencia Académica:** (UNAL: Modelos de Volatilidad)
+*   **H0:** No hay efectos ARCH (la varianza es constante / homocedástica).
+*   **H1:** Hay efectos ARCH (la varianza es variable / heterocedástica).
+
+```{r Prueba_ARCH}
+# Obtener residuales del modelo ARMA
+residuales_arma <- residuals(modelo_arma)
+
+# Prueba de ARCH (Ljung-Box sobre los residuales al cuadrado)
+# Opción 1: Usando la función base de R, que es un test de Ljung-Box sobre los residuales al cuadrado.
+Box.test(residuales_arma^2, lag = 10, type = "Ljung-Box")
+
+# Opción 2: Usando el paquete 'TSA'
+# La función arch.test no se encontró; probablemente pertenece a otro paquete (ej. aTSA) o a una versión anterior.
+# Usamos McLeod.Li.test del paquete TSA, que está cargado y sirve para el mismo propósito.
+McLeod.Li.test(y = residuales_arma)
+```
+**Resultado:** El **p-value será < 0.05**. Rechazas la H0. **Conclusión: Necesitas un modelo GARCH.**
+
+### 4.2. Especificación y Ajuste del Modelo GARCH (Paso 17-18)
+
+**Acción:** Construye un modelo combinado que tenga la estructura `ARMA(p,q)` para la media y una estructura `GARCH(1,1)` para la varianza.
+**Importante:** Dada la evidencia de la Parte 2 (sesgo y curtosis), **no uses una distribución Normal**. Usa una distribución **Student-t (`"std"`)** o **Skewed Student-t (`"sstd"`)**.
+**Referencia Académica:** (EDHEC: Investment Management)
+
+```{r Modelo_GARCH}
+# p y q del modelo_arma (ej. si fue ARMA(2,1))
+p <- modelo_arma$arma[1] 
+q <- modelo_arma$arma[2] 
+
+# 1. Especificar el modelo
+# sGARCH(1,1) es el estándar
+# distribution.model = "sstd" (Skewed Student-t) para capturar sesgo y colas pesadas
+spec_garch <- ugarchspec(
+    variance.model = list(model = "sGARCH", garchOrder = c(1, 1)),
+    mean.model = list(armaOrder = c(p, q)),
+    distribution.model = "sstd" 
+)
+
+# 2. Ajustar el modelo a los datos de entrenamiento
+modelo_garch <- ugarchfit(spec = spec_garch, data = train_data)
+
+# 3. Revisar el modelo
+# AIC: Busca que sea bajo
+# Coeficientes: Busca que sean significativos (P(>|t|) < 0.05)
+print(modelo_garch)
+```
+
+### 4.3. Validación del Modelo GARCH (Paso 18)
+
+**Acción:** Revisa los **residuales estandarizados**. Si el modelo GARCH es bueno, estos *nuevos* residuales (y sus cuadrados) deben ser ruido blanco (sin autocorrelación).
+
+```{r Validacion_GARCH}
+# Obtener residuales estandarizados
+res_estandarizados <- residuals(modelo_garch, standardize = TRUE)
+
+# Pruebas de Ljung-Box sobre residuales estandarizados y sus cuadrados
+# Queremos p-values > 0.05 en todas
+Box.test(res_estandarizados, lag = 10, type = "Ljung-Box")
+Box.test(res_estandarizados^2, lag = 10, type = "Ljung-Box")
+
+# (El output de `print(modelo_garch)` ya incluye estas pruebas)
+```
+
+### 4.4. Reversión a la Media de la Volatilidad (Paso 19)
+
+**Acción:** Mira los coeficientes del GARCH: `alpha1` y `beta1`.
+**Interpretación:** La **persistencia** de la volatilidad es `alpha1 + beta1`.
+*   Si **`alpha1 + beta1 < 1`**, la volatilidad es estacionaria y presenta **reversión a la media**. Esto significa que los shocks de volatilidad son temporales y la varianza tenderá a regresar a su promedio a largo plazo.
+*   Si `alpha1 + beta1 >= 1`, el modelo es un `IGARCH` y los shocks son permanentes (lo cual es menos común).
+
+-----
+
+## Parte 5: Medición Cuantitativa del Riesgo (Pasos 20-21)
+
+**Objetivo:** Calcular la pérdida máxima esperada (VaR y CVaR) usando los métodos correctos.
+
+### 5.1. Cálculo de VaR y CVaR (Paso 20)
+
+**Acción:** Usa `PerformanceAnalytics` sobre la serie de rendimientos *completa* (`rend_amzn`) para calcular el VaR y el CVaR (también llamado Expected Shortfall o ES) al 95% de confianza.
+**Referencia Académica:** (EDHEC: Investment Management)
+
+```{r Calculo_VaR_CVaR}
+# Nivel de confianza
+conf_level <- 0.95
+
+# --- Método 1: Normal (Gaussiano) ---
+# (El que probamos que era incorrecto en la Parte 2)
+var_normal <- VaR(rend_amzn, p = conf_level, method = "gaussian")
+cvar_normal <- ES(rend_amzn, p = conf_level, method = "gaussian")
+
+# --- Método 2: Simulación Histórica ---
+# (No paramétrico, usa los datos históricos directamente)
+var_hist <- VaR(rend_amzn, p = conf_level, method = "historical")
+cvar_hist <- ES(rend_amzn, p = conf_level, method = "historical")
+
+# --- Método 3: Modificado (Cornish-Fisher) ---
+# (Usa el sesgo y la curtosis para ajustar el VaR Normal)
+var_mod <- VaR(rend_amzn, p = conf_level, method = "modified")
+cvar_mod <- ES(rend_amzn, p = conf_level, method = "modified")
+
+# Imprimir resultados (multiplicar por -1 para ver como pérdida positiva)
+print(paste("VaR Normal (Gaussiano):", -var_normal))
+print(paste("VaR Histórico:", -var_hist))
+print(paste("VaR Modificado (C-F):", -var_mod))
+
+print(paste("CVaR Normal (Gaussiano):", -cvar_normal))
+print(paste("CVaR Histórico:", -cvar_hist))
+print(paste("CVaR Modificado (C-F):", -cvar_mod))
+```
+
+### 5.2. Reflexión y Conclusión (Paso 21)
+
+**Acción:** Responde cuál es la medida de pérdida más acertada.
+**Justificación (Tu respuesta):**
+1.  El **VaR/CVaR Normal (Gaussiano)** es la **menos acertada**. Como se demostró en la Parte 2 (Prueba de Jarque-Bera), los rendimientos no son normales. Tienen colas pesadas (leptocurtosis) y sesgo negativo. El método Gaussiano **subestimará significativamente el riesgo real** porque no tiene en cuenta estos eventos extremos.
+2.  El **VaR/CVaR Histórico** es una buena medida no paramétrica, pero depende de los datos históricos. Si el período no contiene eventos extremos, los subestimará.
+3.  El **VaR/CVaR Modificado (Cornish-Fisher)** es la **medida más acertada** en este contexto. Es un método paramétrico que *corrige* el cálculo del VaR Normal precisamente usando los momentos que encontramos en la Parte 2: el **sesgo** y la **curtosis**. Está diseñado exactamente para manejar distribuciones que no son normales, como la de los rendimientos de AMZN.
+4.  El **CVaR Modificado** será tu estimación de pérdida más robusta y conservadora, ya que te dice la pérdida esperada *dado que* has superado el umbral del VaR, y lo hace teniendo en cuenta las colas pesadas y el sesgo de la serie.

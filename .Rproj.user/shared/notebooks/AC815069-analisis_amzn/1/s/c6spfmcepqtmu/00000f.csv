@@ -1,0 +1,8 @@
+"0","# Descargar datos de AMZN"
+"0","getSymbols(""AMZN"", src = ""yahoo"", from = ""2010-01-01"", to = ""2023-07-31"")"
+"1","[1]"
+"1"," ""AMZN"""
+"1","
+"
+"0","# Extraer el precio de cierre ajustado"
+"0","precios_amzn <- Ad(AMZN)"

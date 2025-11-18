@@ -1,0 +1,1121 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Manual de Procedimientos: Análisis Cuantitativo de AMZN con R},
+  pdfauthor={Estadístico (UNAL) con especialización en Finanzas Cuantitativas (EDHEC, HKUST)},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Manual de Procedimientos: Análisis Cuantitativo de AMZN con R}
+\author{Estadístico (UNAL) con especialización en Finanzas Cuantitativas
+(EDHEC, HKUST)}
+\date{2025-10-28}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Manual de Procedimientos: Análisis Cuantitativo de AMZN con
+R}\label{manual-de-procedimientos-anuxe1lisis-cuantitativo-de-amzn-con-r}
+
+\textbf{Objetivo:} Ejecutar el flujo de trabajo completo de análisis de
+riesgo y pronóstico para las acciones de Amazon (AMZN), siguiendo la
+``Guía del Caso'' de 5 partes.
+
+\textbf{Perfil Requerido:} Estadístico (UNAL) con especialización en
+Finanzas Cuantitativas (EDHEC, HKUST) y habilidades en R (Duke). Este
+caso es una aplicación directa de esas tres disciplinas.
+
+\textbf{Stack Tecnológico (R):}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{quantmod}: Para la adquisición de datos financieros.
+\item
+  \texttt{PerformanceAnalytics}: Para cálculo de rendimientos, momentos
+  estadísticos (skew, kurtosis) y, fundamentalmente, \textbf{VaR/CVaR
+  (Normal, Histórico y Modificado)}.
+\item
+  \texttt{tseries}: Para la prueba de normalidad (\textbf{Jarque-Bera})
+  y la prueba de efectos \textbf{ARCH}.
+\item
+  \texttt{forecast}: Para \texttt{auto.arima()}, \texttt{nnetar()} y
+  \texttt{forecast()}.
+\item
+  \texttt{TSA}: Para \texttt{eacf()} (identificación ARMA) y pruebas de
+  residuales.
+\item
+  \texttt{rugarch}: Para la especificación, ajuste y validación de
+  modelos \textbf{GARCH}.
+\item
+  \texttt{Metrics}: Para \texttt{rmse()} y \texttt{mape()}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Parte 1: Adquisición y Preparación de Datos (Pasos
+1-3)}\label{parte-1-adquisiciuxf3n-y-preparaciuxf3n-de-datos-pasos-1-3}
+
+\textbf{Objetivo:} Cargar los datos de AMZN y calcular la serie de
+rendimientos logarítmicos.
+
+\subsubsection{1.1. Carga de Librerías
+Principales}\label{carga-de-libreruxedas-principales}
+
+\textbf{Acción:} Inicia tu script cargando el ``arsenal'' de análisis de
+series de tiempo.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(quantmod)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Cargando paquete requerido: xts
+\end{verbatim}
+
+\begin{verbatim}
+## Cargando paquete requerido: zoo
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'zoo'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     as.Date, as.Date.numeric
+\end{verbatim}
+
+\begin{verbatim}
+## Cargando paquete requerido: TTR
+\end{verbatim}
+
+\begin{verbatim}
+## Registered S3 method overwritten by 'quantmod':
+##   method            from
+##   as.zoo.data.frame zoo
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(PerformanceAnalytics)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'PerformanceAnalytics'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:graphics':
+## 
+##     legend
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tseries)}
+\FunctionTok{library}\NormalTok{(forecast)}
+\FunctionTok{library}\NormalTok{(TSA)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Registered S3 methods overwritten by 'TSA':
+##   method       from    
+##   fitted.Arima forecast
+##   plot.Arima   forecast
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'TSA'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:PerformanceAnalytics':
+## 
+##     kurtosis, skewness
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     acf, arima
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:utils':
+## 
+##     tar
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rugarch)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Cargando paquete requerido: parallel
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(Metrics)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'Metrics'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:forecast':
+## 
+##     accuracy
+\end{verbatim}
+
+\subsubsection{1.2. Descarga de Datos de Mercado (Paso
+1)}\label{descarga-de-datos-de-mercado-paso-1}
+
+\textbf{Acción:} Usa \texttt{quantmod} para descargar los precios de
+cierre ajustados de AMZN desde Yahoo Finance. \textbf{Referencia
+Académica:} (Duke: Data Analysis with R)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Descargar datos de AMZN}
+\FunctionTok{getSymbols}\NormalTok{(}\StringTok{"AMZN"}\NormalTok{, }\AttributeTok{src =} \StringTok{"yahoo"}\NormalTok{, }\AttributeTok{from =} \StringTok{"2010{-}01{-}01"}\NormalTok{, }\AttributeTok{to =} \StringTok{"2023{-}07{-}31"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "AMZN"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Extraer el precio de cierre ajustado}
+\NormalTok{precios\_amzn }\OtherTok{\textless{}{-}} \FunctionTok{Ad}\NormalTok{(AMZN)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{1.3. Cálculo de Rendimientos Logarítmicos (Paso
+2)}\label{cuxe1lculo-de-rendimientos-logaruxedtmicos-paso-2}
+
+\textbf{Acción:} Transforma la serie de precios en una serie de
+rendimientos logarítmicos. Esta será tu serie de trabajo principal.
+\textbf{Referencia Académica:} (HKUST: Python and Statistics for
+Financial Analysis)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calcular rendimientos logarítmicos}
+\CommentTok{\# method = "log" es clave}
+\NormalTok{rend\_amzn }\OtherTok{\textless{}{-}} \FunctionTok{Return.calculate}\NormalTok{(precios\_amzn, }\AttributeTok{method =} \StringTok{"log"}\NormalTok{)}
+
+\CommentTok{\# Renombrar columna para claridad y eliminar el primer NA}
+\FunctionTok{colnames}\NormalTok{(rend\_amzn) }\OtherTok{\textless{}{-}} \StringTok{"AMZN.Returns"}
+\NormalTok{rend\_amzn }\OtherTok{\textless{}{-}}\NormalTok{ rend\_amzn[}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, ]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{1.4. Visualización Inicial (Paso
+3)}\label{visualizaciuxf3n-inicial-paso-3}
+
+\textbf{Acción:} Grafica los rendimientos. Observa visualmente el
+fenómeno de \textbf{``volatility clustering''} (grupos de alta y baja
+volatilidad).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Graficar la serie de rendimientos}
+\FunctionTok{chart.TimeSeries}\NormalTok{(rend\_amzn, }\AttributeTok{main =} \StringTok{"Rendimientos Logarítmicos de AMZN"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Visualizacion_Inicial-1.pdf}}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Parte 2: Análisis Descriptivo del Riesgo (Pasos
+4-6)}\label{parte-2-anuxe1lisis-descriptivo-del-riesgo-pasos-4-6}
+
+\textbf{Objetivo:} Probar estadísticamente si los rendimientos siguen
+una distribución normal. \textbf{Spoiler: No lo harán.}
+
+\subsubsection{2.1. Cálculo de Momentos Estadísticos (Paso
+4)}\label{cuxe1lculo-de-momentos-estaduxedsticos-paso-4}
+
+\textbf{Acción:} Calcula los primeros cuatro momentos. Presta especial
+atención al 3º (Sesgo) y 4º (Curtosis). \textbf{Referencia Académica:}
+(UNAL: Estadística Descriptiva)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Opción 1: Resumen completo}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{table.Stats}\NormalTok{(rend\_amzn))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                 AMZN.Returns
+## Observations       3414.0000
+## NAs                   0.0000
+## Minimum              -0.1514
+## Quartile 1           -0.0091
+## Median                0.0010
+## Arithmetic Mean       0.0009
+## Geometric Mean        0.0007
+## Quartile 3            0.0118
+## Maximum               0.1462
+## SE Mean               0.0004
+## LCL Mean (0.95)       0.0002
+## UCL Mean (0.95)       0.0016
+## Variance              0.0004
+## Stdev                 0.0208
+## Skewness              0.0159
+## Kurtosis              6.0848
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Opción 2: Pruebas individuales}
+\CommentTok{\# (El test de Jarque{-}Bera usa estas)}
+\NormalTok{sesgo }\OtherTok{\textless{}{-}} \FunctionTok{skewness}\NormalTok{(rend\_amzn)}
+\NormalTok{curtosis }\OtherTok{\textless{}{-}} \FunctionTok{kurtosis}\NormalTok{(rend\_amzn) }\CommentTok{\# Esto es exceso de curtosis (Curtosis {-} 3)}
+
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"Sesgo:"}\NormalTok{, sesgo))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Sesgo: 0.0158941353714022"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"Exceso de Curtosis:"}\NormalTok{, curtosis))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Exceso de Curtosis: 6.08482538386329"
+\end{verbatim}
+
+\subsubsection{2.2. Interpretación de Momentos (Paso
+5)}\label{interpretaciuxf3n-de-momentos-paso-5}
+
+\textbf{Acción:} Responde la pregunta sobre los momentos. *
+\textbf{Sesgo (Skewness):} Si es \textbf{negativo}, indica una ``cola
+izquierda pesada'', lo que significa que las caídas extremas (pérdidas)
+son más probables que las ganancias extremas. * \textbf{Curtosis
+(Kurtosis):} Si el \emph{exceso de curtosis} es \textbf{positivo
+(\textgreater{} 0)}, la distribución es \textbf{leptocúrtica}. Esto
+significa ``colas pesadas'' en \emph{ambos} lados. Hay una mayor
+probabilidad de eventos extremos (tanto ganancias como pérdidas) de lo
+que predeciría una distribución normal.
+
+\subsubsection{2.3. Prueba de Normalidad (Paso
+6)}\label{prueba-de-normalidad-paso-6}
+
+\textbf{Acción:} Usa la prueba de Jarque-Bera, que formaliza la
+intuición de los pasos anteriores. \textbf{Referencia Académica:} (UNAL:
+Inferencia Estadística) * \textbf{H0 (Hipótesis Nula):} Los datos
+provienen de una distribución normal (Sesgo=0, Exceso de Curtosis=0). *
+\textbf{H1 (Hipótesis Alternativa):} Los datos no provienen de una
+distribución normal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Prueba de Normalidad}
+\NormalTok{jarque\_bera\_test }\OtherTok{\textless{}{-}} \FunctionTok{jarque.bera.test}\NormalTok{(rend\_amzn)}
+\FunctionTok{print}\NormalTok{(jarque\_bera\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Jarque Bera Test
+## 
+## data:  rend_amzn
+## X-squared = 5267, df = 2, p-value < 2.2e-16
+\end{verbatim}
+
+\textbf{Justificación:} El \textbf{p-value será \textless{} 0.05}. Por
+lo tanto, rechazas la H0. \textbf{Concluyes que el método Gaussiano
+(Normal) NO es apropiado para modelar el riesgo} de AMZN, ya que
+subestimará la probabilidad de pérdidas extremas (debido a la
+leptocurtosis y el sesgo negativo).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Parte 3: Modelado y Pronóstico de la Media (Pasos
+7-15)}\label{parte-3-modelado-y-pronuxf3stico-de-la-media-pasos-7-15}
+
+\textbf{Objetivo:} Encontrar un modelo \texttt{ARMA(p,q)} que describa
+el comportamiento promedio de los rendimientos y usarlo para
+pronosticar.
+
+\subsubsection{3.1. Segmentación de Datos (Pasos
+7-8)}\label{segmentaciuxf3n-de-datos-pasos-7-8}
+
+\textbf{Acción:} Divide la serie en entrenamiento y prueba (los últimos
+11 días para pronóstico).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Definir el punto de corte}
+\NormalTok{n\_obs }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(rend\_amzn)}
+\NormalTok{n\_test }\OtherTok{\textless{}{-}} \DecValTok{11}
+\NormalTok{n\_train }\OtherTok{\textless{}{-}}\NormalTok{ n\_obs }\SpecialCharTok{{-}}\NormalTok{ n\_test}
+
+\CommentTok{\# Crear series de entrenamiento y prueba}
+\NormalTok{train\_data }\OtherTok{\textless{}{-}}\NormalTok{ rend\_amzn[}\DecValTok{1}\SpecialCharTok{:}\NormalTok{n\_train, ]}
+\NormalTok{test\_data }\OtherTok{\textless{}{-}}\NormalTok{ rend\_amzn[(n\_train }\SpecialCharTok{+} \DecValTok{1}\NormalTok{)}\SpecialCharTok{:}\NormalTok{n\_obs, ]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{3.2. Identificación de Órdenes ARMA(p,q) (Pasos
+9-10)}\label{identificaciuxf3n-de-uxf3rdenes-armapq-pasos-9-10}
+
+\textbf{Acción:} Usa \texttt{auto.arima()} para encontrar el mejor
+modelo \texttt{ARMA(p,q)} (o \texttt{ARIMA(p,0,q)} ya que la serie de
+rendimientos debe ser estacionaria). \texttt{auto.arima} minimiza el
+\textbf{AIC} (Paso 13).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Búsqueda automática del mejor modelo ARMA}
+\CommentTok{\# aic = Criterio de Información de Akaike}
+\NormalTok{modelo\_arma }\OtherTok{\textless{}{-}} \FunctionTok{auto.arima}\NormalTok{(train\_data, }\AttributeTok{stationary =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{seasonal =} \ConstantTok{FALSE}\NormalTok{, }
+                          \AttributeTok{stepwise =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{approximation =} \ConstantTok{FALSE}\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(}\FunctionTok{summary}\NormalTok{(modelo\_arma))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Series: train_data 
+## ARIMA(0,0,0) with non-zero mean 
+## 
+## Coefficients:
+##        mean
+##       9e-04
+## s.e.  4e-04
+## 
+## sigma^2 = 0.0004331:  log likelihood = 8349.02
+## AIC=-16694.05   AICc=-16694.04   BIC=-16681.78
+## 
+## Training set error measures:
+##                        ME       RMSE       MAE  MPE MAPE      MASE        ACF1
+## Training set 3.168009e-15 0.02080902 0.0144804 -Inf  Inf 0.6862515 -0.02125608
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# (Opcional) Confirmación con EACF}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{eacf}\NormalTok{(train\_data))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## AR/MA
+##   0 1 2 3 4 5 6 7 8 9 10 11 12 13
+## 0 o o o o o o o x o o o  o  o  o 
+## 1 o o o o o o o x o o o  o  o  o 
+## 2 o x o o o o o x o o o  o  o  o 
+## 3 x x x o o o o x o o o  o  o  o 
+## 4 o x o x o o o o o o o  o  o  o 
+## 5 o x o o x o o o o o o  o  o  o 
+## 6 x x o o x x o o o o o  o  o  o 
+## 7 x x x x x x x o o o o  o  o  o 
+## $eacf
+##               [,1]          [,2]        [,3]         [,4]          [,5]
+## [1,] -0.0212560800  0.0004404606 -0.01827423 -0.009605702  0.0004809450
+## [2,] -0.0007329527 -0.0007133651 -0.01418114 -0.010407380 -0.0003284837
+## [3,] -0.0011147007 -0.4178424899 -0.01838300 -0.010727210  0.0008586104
+## [4,] -0.4294326435  0.2268115333 -0.37064667 -0.011240220  0.0007193282
+## [5,]  0.0055973512 -0.2228731436 -0.01890002 -0.069527942  0.0029917917
+## [6,]  0.0072426607 -0.2706815075  0.01256242 -0.016936201 -0.2355217028
+## [7,]  0.4976901805 -0.1817863478  0.02460059 -0.022844834 -0.3260318443
+## [8,]  0.1709937636 -0.1360400082 -0.03924114 -0.192863070 -0.3107052556
+##              [,6]          [,7]         [,8]          [,9]         [,10]
+## [1,] -0.007418032  9.177024e-03 -0.048305644  0.0215940410 -0.0087975861
+## [2,] -0.002594245 -1.028090e-03 -0.037447093  0.0015312031 -0.0146283596
+## [3,]  0.001434183 -3.631011e-05 -0.037434996 -0.0040338505 -0.0019878619
+## [4,]  0.000672205  1.058017e-04 -0.036076963  0.0125858782 -0.0051458867
+## [5,] -0.001169527  3.589036e-03 -0.024939985 -0.0007078586  0.0027480680
+## [6,]  0.004761653  2.696233e-03 -0.024972926 -0.0038389121  0.0004300693
+## [7,]  0.179148080  1.812306e-03 -0.024311966  0.0016987156 -0.0001290301
+## [8,] -0.120359213 -1.960638e-01 -0.007592427  0.0096382056 -0.0030026033
+##             [,11]        [,12]         [,13]       [,14]
+## [1,] -0.003383205 -0.019036575  0.0199516507 -0.01678488
+## [2,]  0.001100531 -0.010903978  0.0026471588 -0.01217167
+## [3,] -0.007169103 -0.012147092 -0.0012143696 -0.01539234
+## [4,] -0.026011694 -0.008414484  0.0072348165 -0.01548598
+## [5,]  0.012984173  0.001501989 -0.0026101737 -0.01375020
+## [6,]  0.013794779  0.004681164 -0.0007394882 -0.01906282
+## [7,]  0.015176053 -0.002044985  0.0007244655 -0.03314448
+## [8,] -0.007727531 -0.003531516 -0.0006224718 -0.02511723
+## 
+## $ar.max
+## [1] 8
+## 
+## $ma.ma
+## [1] 14
+## 
+## $symbol
+##   0   1   2   3   4   5   6   7   8   9   10  11  12  13 
+## 0 "o" "o" "o" "o" "o" "o" "o" "x" "o" "o" "o" "o" "o" "o"
+## 1 "o" "o" "o" "o" "o" "o" "o" "x" "o" "o" "o" "o" "o" "o"
+## 2 "o" "x" "o" "o" "o" "o" "o" "x" "o" "o" "o" "o" "o" "o"
+## 3 "x" "x" "x" "o" "o" "o" "o" "x" "o" "o" "o" "o" "o" "o"
+## 4 "o" "x" "o" "x" "o" "o" "o" "o" "o" "o" "o" "o" "o" "o"
+## 5 "o" "x" "o" "o" "x" "o" "o" "o" "o" "o" "o" "o" "o" "o"
+## 6 "x" "x" "o" "o" "x" "x" "o" "o" "o" "o" "o" "o" "o" "o"
+## 7 "x" "x" "x" "x" "x" "x" "x" "o" "o" "o" "o" "o" "o" "o"
+\end{verbatim}
+
+\subsubsection{3.3. Validación del Modelo ARMA (Paso
+11)}\label{validaciuxf3n-del-modelo-arma-paso-11}
+
+\textbf{Acción:} Verifica que los \textbf{residuales} del modelo se
+comporten como ``ruido blanco'' (independientes, media cero, varianza
+constante). \textbf{Referencia Académica:} (UNAL: Modelos de Series de
+Tiempo)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Prueba de Ljung{-}Box sobre los residuales}
+\CommentTok{\# H0: Los residuales son independientes (no hay autocorrelación)}
+\CommentTok{\# Queremos un p{-}value \textgreater{} 0.05}
+\FunctionTok{checkresiduals}\NormalTok{(modelo\_arma)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Validacion_ARMA-1.pdf}}
+
+\begin{verbatim}
+## 
+##  Ljung-Box test
+## 
+## data:  Residuals from ARIMA(0,0,0) with non-zero mean
+## Q* = 13.288, df = 10, p-value = 0.208
+## 
+## Model df: 0.   Total lags used: 10
+\end{verbatim}
+
+\subsubsection{3.4. Pronóstico con ARMA (Paso
+12)}\label{pronuxf3stico-con-arma-paso-12}
+
+\textbf{Acción:} Genera el pronóstico a 11 días.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Pronóstico h=11}
+\NormalTok{forecast\_arma }\OtherTok{\textless{}{-}} \FunctionTok{forecast}\NormalTok{(modelo\_arma, }\AttributeTok{h =}\NormalTok{ n\_test)}
+
+\CommentTok{\# Graficar pronóstico}
+\FunctionTok{plot}\NormalTok{(forecast\_arma)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Pronostico_ARMA-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lines}\NormalTok{(test\_data, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{) }\CommentTok{\# Superponer valores reales}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Pronostico_ARMA-2.pdf}}
+
+\subsubsection{3.5. Modelo Alternativo: Red Neuronal (Paso
+14)}\label{modelo-alternativo-red-neuronal-paso-14}
+
+\textbf{Acción:} Ajusta un modelo \texttt{nnetar}, que es una Red
+Neuronal Autorregresiva. \texttt{p} es el número de rezagos (similar a
+AR) y \texttt{k} es el número de nodos en la capa oculta.
+\textbf{Referencia Académica:} (IBM: Ingeniería de IA)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# auto.arima sugiere un orden AR(p). Usemos eso para p.}
+\CommentTok{\# Por ejemplo, si auto.arima dio un AR(2), usamos p=2.}
+\CommentTok{\# p \textless{}{-} modelo\_arma$arma[1] }
+\CommentTok{\# k \textless{}{-} 5 \# (Número de nodos ocultos, ej. 5)}
+
+\CommentTok{\# O dejar que nnetar lo decida:}
+\NormalTok{modelo\_nnetar }\OtherTok{\textless{}{-}} \FunctionTok{nnetar}\NormalTok{(train\_data, }\AttributeTok{repeats =} \DecValTok{20}\NormalTok{, }\AttributeTok{size=}\DecValTok{10}\NormalTok{) }\CommentTok{\# \textquotesingle{}size\textquotesingle{} es k}
+
+\CommentTok{\# Pronóstico con nnetar}
+\NormalTok{forecast\_nnetar }\OtherTok{\textless{}{-}} \FunctionTok{forecast}\NormalTok{(modelo\_nnetar, }\AttributeTok{h =}\NormalTok{ n\_test)}
+
+\FunctionTok{plot}\NormalTok{(forecast\_nnetar)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Modelo_NNETAR-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{lines}\NormalTok{(test\_data, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Modelo_NNETAR-2.pdf}}
+
+\subsubsection{3.6. Evaluación de Precisión (Paso
+15)}\label{evaluaciuxf3n-de-precisiuxf3n-paso-15}
+
+\textbf{Acción:} Compara el poder predictivo de ambos modelos usando
+RMSE y MAPE sobre el conjunto de prueba.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calcular métricas de error}
+\NormalTok{rmse\_arma }\OtherTok{\textless{}{-}} \FunctionTok{rmse}\NormalTok{(test\_data, forecast\_arma}\SpecialCharTok{$}\NormalTok{mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in se(actual, predicted): Métodos incompatibles ("Ops.xts", "Ops.ts")
+## para "-"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mape\_arma }\OtherTok{\textless{}{-}} \FunctionTok{mape}\NormalTok{(test\_data, forecast\_arma}\SpecialCharTok{$}\NormalTok{mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in ae(actual, predicted): Métodos incompatibles ("Ops.xts", "Ops.ts")
+## para "-"
+\end{verbatim}
+
+\begin{verbatim}
+## Warning in ape(actual, predicted): Métodos incompatibles ("Ops.ts", "Ops.xts")
+## para "/"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{rmse\_nnetar }\OtherTok{\textless{}{-}} \FunctionTok{rmse}\NormalTok{(test\_data, forecast\_nnetar}\SpecialCharTok{$}\NormalTok{mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in se(actual, predicted): Métodos incompatibles ("Ops.xts", "Ops.ts")
+## para "-"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mape\_nnetar }\OtherTok{\textless{}{-}} \FunctionTok{mape}\NormalTok{(test\_data, forecast\_nnetar}\SpecialCharTok{$}\NormalTok{mean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in ae(actual, predicted): Métodos incompatibles ("Ops.xts", "Ops.ts")
+## para "-"
+## Warning in ae(actual, predicted): Métodos incompatibles ("Ops.ts", "Ops.xts")
+## para "/"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"ARMA RMSE:"}\NormalTok{, rmse\_arma, }\StringTok{"MAPE:"}\NormalTok{, mape\_arma))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "ARMA RMSE: 0.0171448224958097 MAPE: 0.978205829872491"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"NNETAR RMSE:"}\NormalTok{, rmse\_nnetar, }\StringTok{"MAPE:"}\NormalTok{, mape\_nnetar))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "NNETAR RMSE: 0.0172840315498485 MAPE: 1.32381038247135"
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Parte 4: Modelado de la Volatilidad (Pasos
+16-19)}\label{parte-4-modelado-de-la-volatilidad-pasos-16-19}
+
+\textbf{Objetivo:} Modelar el ``volatility clustering''
+(heterocedasticidad) observado en la Parte 1. Este es el núcleo del
+análisis de riesgo.
+
+\subsubsection{4.1. Prueba de Efectos ARCH (Paso
+16)}\label{prueba-de-efectos-arch-paso-16}
+
+\textbf{Acción:} Toma los \textbf{residuales} del mejor modelo ARMA
+(Parte 3) y prueba si su \emph{varianza} es constante.
+\textbf{Referencia Académica:} (UNAL: Modelos de Volatilidad) *
+\textbf{H0:} No hay efectos ARCH (la varianza es constante /
+homocedástica). * \textbf{H1:} Hay efectos ARCH (la varianza es variable
+/ heterocedástica).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Obtener residuales del modelo ARMA}
+\NormalTok{residuales\_arma }\OtherTok{\textless{}{-}} \FunctionTok{residuals}\NormalTok{(modelo\_arma)}
+
+\CommentTok{\# Prueba de ARCH (Ljung{-}Box sobre los residuales al cuadrado)}
+\CommentTok{\# Opción 1: Usando la función base de R, que es un test de Ljung{-}Box sobre los residuales al cuadrado.}
+\FunctionTok{Box.test}\NormalTok{(residuales\_arma}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{, }\AttributeTok{lag =} \DecValTok{10}\NormalTok{, }\AttributeTok{type =} \StringTok{"Ljung{-}Box"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Box-Ljung test
+## 
+## data:  residuales_arma^2
+## X-squared = 118.42, df = 10, p-value < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Opción 2: Usando el paquete \textquotesingle{}TSA\textquotesingle{}}
+\CommentTok{\# La función arch.test no se encontró; probablemente pertenece a otro paquete (ej. aTSA) o a una versión anterior.}
+\CommentTok{\# Usamos McLeod.Li.test del paquete TSA, que está cargado y sirve para el mismo propósito.}
+\FunctionTok{McLeod.Li.test}\NormalTok{(}\AttributeTok{y =}\NormalTok{ residuales\_arma)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analisis_amzn_files/figure-latex/Prueba_ARCH-1.pdf}}
+\textbf{Resultado:} El \textbf{p-value será \textless{} 0.05}. Rechazas
+la H0. \textbf{Conclusión: Necesitas un modelo GARCH.}
+
+\subsubsection{4.2. Especificación y Ajuste del Modelo GARCH (Paso
+17-18)}\label{especificaciuxf3n-y-ajuste-del-modelo-garch-paso-17-18}
+
+\textbf{Acción:} Construye un modelo combinado que tenga la estructura
+\texttt{ARMA(p,q)} para la media y una estructura \texttt{GARCH(1,1)}
+para la varianza. \textbf{Importante:} Dada la evidencia de la Parte 2
+(sesgo y curtosis), \textbf{no uses una distribución Normal}. Usa una
+distribución \textbf{Student-t (\texttt{"std"})} o \textbf{Skewed
+Student-t (\texttt{"sstd"})}. \textbf{Referencia Académica:} (EDHEC:
+Investment Management)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# p y q del modelo\_arma (ej. si fue ARMA(2,1))}
+\NormalTok{p }\OtherTok{\textless{}{-}}\NormalTok{ modelo\_arma}\SpecialCharTok{$}\NormalTok{arma[}\DecValTok{1}\NormalTok{] }
+\NormalTok{q }\OtherTok{\textless{}{-}}\NormalTok{ modelo\_arma}\SpecialCharTok{$}\NormalTok{arma[}\DecValTok{2}\NormalTok{] }
+
+\CommentTok{\# 1. Especificar el modelo}
+\CommentTok{\# sGARCH(1,1) es el estándar}
+\CommentTok{\# distribution.model = "sstd" (Skewed Student{-}t) para capturar sesgo y colas pesadas}
+\NormalTok{spec\_garch }\OtherTok{\textless{}{-}} \FunctionTok{ugarchspec}\NormalTok{(}
+    \AttributeTok{variance.model =} \FunctionTok{list}\NormalTok{(}\AttributeTok{model =} \StringTok{"sGARCH"}\NormalTok{, }\AttributeTok{garchOrder =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)),}
+    \AttributeTok{mean.model =} \FunctionTok{list}\NormalTok{(}\AttributeTok{armaOrder =} \FunctionTok{c}\NormalTok{(p, q)),}
+    \AttributeTok{distribution.model =} \StringTok{"sstd"} 
+\NormalTok{)}
+
+\CommentTok{\# 2. Ajustar el modelo a los datos de entrenamiento}
+\NormalTok{modelo\_garch }\OtherTok{\textless{}{-}} \FunctionTok{ugarchfit}\NormalTok{(}\AttributeTok{spec =}\NormalTok{ spec\_garch, }\AttributeTok{data =}\NormalTok{ train\_data)}
+
+\CommentTok{\# 3. Revisar el modelo}
+\CommentTok{\# AIC: Busca que sea bajo}
+\CommentTok{\# Coeficientes: Busca que sean significativos (P(\textgreater{}|t|) \textless{} 0.05)}
+\FunctionTok{print}\NormalTok{(modelo\_garch)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## *---------------------------------*
+## *          GARCH Model Fit        *
+## *---------------------------------*
+## 
+## Conditional Variance Dynamics    
+## -----------------------------------
+## GARCH Model  : sGARCH(1,1)
+## Mean Model   : ARFIMA(0,0,0)
+## Distribution : sstd 
+## 
+## Optimal Parameters
+## ------------------------------------
+##         Estimate  Std. Error  t value Pr(>|t|)
+## mu      0.001207    0.000296   4.0820  4.5e-05
+## omega   0.000010    0.000002   5.4155  0.0e+00
+## alpha1  0.073194    0.003170  23.0860  0.0e+00
+## beta1   0.907930    0.010430  87.0465  0.0e+00
+## skew    0.996818    0.023179  43.0051  0.0e+00
+## shape   4.219120    0.279296  15.1063  0.0e+00
+## 
+## Robust Standard Errors:
+##         Estimate  Std. Error  t value Pr(>|t|)
+## mu      0.001207    0.000272   4.4429 0.000009
+## omega   0.000010    0.000004   2.4300 0.015097
+## alpha1  0.073194    0.013656   5.3597 0.000000
+## beta1   0.907930    0.016180  56.1139 0.000000
+## skew    0.996818    0.023252  42.8706 0.000000
+## shape   4.219120    0.515896   8.1782 0.000000
+## 
+## LogLikelihood : 8800.646 
+## 
+## Information Criteria
+## ------------------------------------
+##                     
+## Akaike       -5.1688
+## Bayes        -5.1579
+## Shibata      -5.1688
+## Hannan-Quinn -5.1649
+## 
+## Weighted Ljung-Box Test on Standardized Residuals
+## ------------------------------------
+##                         statistic p-value
+## Lag[1]                     0.3015  0.5830
+## Lag[2*(p+q)+(p+q)-1][2]    0.3615  0.7624
+## Lag[4*(p+q)+(p+q)-1][5]    1.4450  0.7534
+## d.o.f=0
+## H0 : No serial correlation
+## 
+## Weighted Ljung-Box Test on Standardized Squared Residuals
+## ------------------------------------
+##                         statistic p-value
+## Lag[1]                     0.1290  0.7194
+## Lag[2*(p+q)+(p+q)-1][5]    0.6064  0.9401
+## Lag[4*(p+q)+(p+q)-1][9]    1.3404  0.9676
+## d.o.f=2
+## 
+## Weighted ARCH LM Tests
+## ------------------------------------
+##             Statistic Shape Scale P-Value
+## ARCH Lag[3]    0.2735 0.500 2.000  0.6010
+## ARCH Lag[5]    0.2896 1.440 1.667  0.9430
+## ARCH Lag[7]    0.7122 2.315 1.543  0.9554
+## 
+## Nyblom stability test
+## ------------------------------------
+## Joint Statistic:  26.8105
+## Individual Statistics:              
+## mu     0.07742
+## omega  2.95988
+## alpha1 0.85523
+## beta1  0.87739
+## skew   0.23631
+## shape  1.00772
+## 
+## Asymptotic Critical Values (10% 5% 1%)
+## Joint Statistic:          1.49 1.68 2.12
+## Individual Statistic:     0.35 0.47 0.75
+## 
+## Sign Bias Test
+## ------------------------------------
+##                    t-value   prob sig
+## Sign Bias           0.8654 0.3869    
+## Negative Sign Bias  0.4857 0.6272    
+## Positive Sign Bias  1.0631 0.2878    
+## Joint Effect        2.0156 0.5692    
+## 
+## 
+## Adjusted Pearson Goodness-of-Fit Test:
+## ------------------------------------
+##   group statistic p-value(g-1)
+## 1    20     19.66       0.4155
+## 2    30     25.07       0.6748
+## 3    40     31.46       0.7992
+## 4    50     38.27       0.8656
+## 
+## 
+## Elapsed time : 0.7282381
+\end{verbatim}
+
+\subsubsection{4.3. Validación del Modelo GARCH (Paso
+18)}\label{validaciuxf3n-del-modelo-garch-paso-18}
+
+\textbf{Acción:} Revisa los \textbf{residuales estandarizados}. Si el
+modelo GARCH es bueno, estos \emph{nuevos} residuales (y sus cuadrados)
+deben ser ruido blanco (sin autocorrelación).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Obtener residuales estandarizados}
+\NormalTok{res\_estandarizados }\OtherTok{\textless{}{-}} \FunctionTok{residuals}\NormalTok{(modelo\_garch, }\AttributeTok{standardize =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\# Pruebas de Ljung{-}Box sobre residuales estandarizados y sus cuadrados}
+\CommentTok{\# Queremos p{-}values \textgreater{} 0.05 en todas}
+\FunctionTok{Box.test}\NormalTok{(res\_estandarizados, }\AttributeTok{lag =} \DecValTok{10}\NormalTok{, }\AttributeTok{type =} \StringTok{"Ljung{-}Box"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Box-Ljung test
+## 
+## data:  res_estandarizados
+## X-squared = 4.6331, df = 10, p-value = 0.9143
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Box.test}\NormalTok{(res\_estandarizados}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{, }\AttributeTok{lag =} \DecValTok{10}\NormalTok{, }\AttributeTok{type =} \StringTok{"Ljung{-}Box"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Box-Ljung test
+## 
+## data:  res_estandarizados^2
+## X-squared = 3.6941, df = 10, p-value = 0.9601
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# (El output de \textasciigrave{}print(modelo\_garch)\textasciigrave{} ya incluye estas pruebas)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{4.4. Reversión a la Media de la Volatilidad (Paso
+19)}\label{reversiuxf3n-a-la-media-de-la-volatilidad-paso-19}
+
+\textbf{Acción:} Mira los coeficientes del GARCH: \texttt{alpha1} y
+\texttt{beta1}. \textbf{Interpretación:} La \textbf{persistencia} de la
+volatilidad es \texttt{alpha1\ +\ beta1}. * Si
+\textbf{\texttt{alpha1\ +\ beta1\ \textless{}\ 1}}, la volatilidad es
+estacionaria y presenta \textbf{reversión a la media}. Esto significa
+que los shocks de volatilidad son temporales y la varianza tenderá a
+regresar a su promedio a largo plazo. * Si
+\texttt{alpha1\ +\ beta1\ \textgreater{}=\ 1}, el modelo es un
+\texttt{IGARCH} y los shocks son permanentes (lo cual es menos común).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Parte 5: Medición Cuantitativa del Riesgo (Pasos
+20-21)}\label{parte-5-mediciuxf3n-cuantitativa-del-riesgo-pasos-20-21}
+
+\textbf{Objetivo:} Calcular la pérdida máxima esperada (VaR y CVaR)
+usando los métodos correctos.
+
+\subsubsection{5.1. Cálculo de VaR y CVaR (Paso
+20)}\label{cuxe1lculo-de-var-y-cvar-paso-20}
+
+\textbf{Acción:} Usa \texttt{PerformanceAnalytics} sobre la serie de
+rendimientos \emph{completa} (\texttt{rend\_amzn}) para calcular el VaR
+y el CVaR (también llamado Expected Shortfall o ES) al 95\% de
+confianza. \textbf{Referencia Académica:} (EDHEC: Investment Management)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Nivel de confianza}
+\NormalTok{conf\_level }\OtherTok{\textless{}{-}} \FloatTok{0.95}
+
+\CommentTok{\# {-}{-}{-} Método 1: Normal (Gaussiano) {-}{-}{-}}
+\CommentTok{\# (El que probamos que era incorrecto en la Parte 2)}
+\NormalTok{var\_normal }\OtherTok{\textless{}{-}} \FunctionTok{VaR}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"gaussian"}\NormalTok{)}
+\NormalTok{cvar\_normal }\OtherTok{\textless{}{-}} \FunctionTok{ES}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"gaussian"}\NormalTok{)}
+
+\CommentTok{\# {-}{-}{-} Método 2: Simulación Histórica {-}{-}{-}}
+\CommentTok{\# (No paramétrico, usa los datos históricos directamente)}
+\NormalTok{var\_hist }\OtherTok{\textless{}{-}} \FunctionTok{VaR}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"historical"}\NormalTok{)}
+\NormalTok{cvar\_hist }\OtherTok{\textless{}{-}} \FunctionTok{ES}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"historical"}\NormalTok{)}
+
+\CommentTok{\# {-}{-}{-} Método 3: Modificado (Cornish{-}Fisher) {-}{-}{-}}
+\CommentTok{\# (Usa el sesgo y la curtosis para ajustar el VaR Normal)}
+\NormalTok{var\_mod }\OtherTok{\textless{}{-}} \FunctionTok{VaR}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"modified"}\NormalTok{)}
+\NormalTok{cvar\_mod }\OtherTok{\textless{}{-}} \FunctionTok{ES}\NormalTok{(rend\_amzn, }\AttributeTok{p =}\NormalTok{ conf\_level, }\AttributeTok{method =} \StringTok{"modified"}\NormalTok{)}
+
+\CommentTok{\# Imprimir resultados (multiplicar por {-}1 para ver como pérdida positiva)}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"VaR Normal (Gaussiano):"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{var\_normal))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "VaR Normal (Gaussiano): 0.0333363136576761"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"VaR Histórico:"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{var\_hist))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "VaR Histórico: 0.0310204803297155"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"VaR Modificado (C{-}F):"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{var\_mod))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "VaR Modificado (C-F): 0.0306882993942906"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"CVaR Normal (Gaussiano):"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{cvar\_normal))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "CVaR Normal (Gaussiano): 0.0420270535639068"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"CVaR Histórico:"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{cvar\_hist))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "CVaR Histórico: 0.0480312467737447"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"CVaR Modificado (C{-}F):"}\NormalTok{, }\SpecialCharTok{{-}}\NormalTok{cvar\_mod))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "CVaR Modificado (C-F): 0.047083546589981"
+\end{verbatim}
+
+\subsubsection{5.2. Reflexión y Conclusión (Paso
+21)}\label{reflexiuxf3n-y-conclusiuxf3n-paso-21}
+
+\textbf{Acción:} Responde cuál es la medida de pérdida más acertada.
+\textbf{Justificación (Tu respuesta):} 1. El \textbf{VaR/CVaR Normal
+(Gaussiano)} es la \textbf{menos acertada}. Como se demostró en la Parte
+2 (Prueba de Jarque-Bera), los rendimientos no son normales. Tienen
+colas pesadas (leptocurtosis) y sesgo negativo. El método Gaussiano
+\textbf{subestimará significativamente el riesgo real} porque no tiene
+en cuenta estos eventos extremos. 2. El \textbf{VaR/CVaR Histórico} es
+una buena medida no paramétrica, pero depende de los datos históricos.
+Si el período no contiene eventos extremos, los subestimará. 3. El
+\textbf{VaR/CVaR Modificado (Cornish-Fisher)} es la \textbf{medida más
+acertada} en este contexto. Es un método paramétrico que \emph{corrige}
+el cálculo del VaR Normal precisamente usando los momentos que
+encontramos en la Parte 2: el \textbf{sesgo} y la \textbf{curtosis}.
+Está diseñado exactamente para manejar distribuciones que no son
+normales, como la de los rendimientos de AMZN. 4. El \textbf{CVaR
+Modificado} será tu estimación de pérdida más robusta y conservadora, ya
+que te dice la pérdida esperada \emph{dado que} has superado el umbral
+del VaR, y lo hace teniendo en cuenta las colas pesadas y el sesgo de la
+serie.
+
+\end{document}

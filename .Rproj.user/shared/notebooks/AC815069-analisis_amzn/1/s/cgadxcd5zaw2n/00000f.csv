@@ -1,0 +1,7 @@
+"0","# Calcular rendimientos logarítmicos"
+"0","# method = ""log"" es clave"
+"0","rend_amzn <- Return.calculate(precios_amzn, method = ""log"")"
+"0",""
+"0","# Renombrar columna para claridad y eliminar el primer NA"
+"0","colnames(rend_amzn) <- ""AMZN.Returns"""
+"0","rend_amzn <- rend_amzn[-1, ]"
